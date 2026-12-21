@@ -2,3 +2,7 @@
 /.env
 /.env.*
 !/.env.example
+/target/
+/node_modules/
+/artifacts/private/
+/test_snapshots/

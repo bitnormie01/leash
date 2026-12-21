@@ -1,0 +1,14 @@
+{
+  "name": "leash-payments",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": { "test": "node --test payments/*.test.mjs" },
+  "dependencies": {
+    "@stellar/stellar-sdk": "17.4.0",
+    "@x402/core": "2.34.0",
+    "@x402/stellar": "2.34.0",
+    "smart-account-kit": "0.11.1"
+  }
+}

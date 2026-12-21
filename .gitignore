@@ -1,0 +1,4 @@
+# Operator secrets are never inputs to a worker or Git.
+/.env
+/.env.*
+!/.env.example

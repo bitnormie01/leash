@@ -1,8 +1,6 @@
 #![cfg_attr(target_family = "wasm", no_std)]
 
-// Include the SDK runtime and metadata in the release scaffold.
-#[cfg(target_family = "wasm")]
-extern crate soroban_sdk as _;
+pub mod policy;
 
 /// Whether a debit is in the rolling 17,280-ledger window ending at `now`.
 pub fn live_at(debit: u32, now: u32) -> bool {

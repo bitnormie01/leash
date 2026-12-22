@@ -6,6 +6,8 @@ Leash is the **buyer's** side of agent payments. You keep a smart account that o
 
 Stellar **Testnet only**. Unaudited. Test money.
 
+**Live owner console (Testnet, passkey):** https://bitnormie01.github.io/leash/
+
 [![Watch the demo](media/leash-demo-thumb.png)](media/leash-demo.mp4)
 
 **[Demo video](media/leash-demo.mp4)** ([captions](media/leash-demo.srt)), narrated by a synthetic voice.

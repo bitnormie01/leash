@@ -1,0 +1,47 @@
+1
+00:00:00,400 --> 00:00:08,867
+Give an AI agent your wallet, and a bug or a bad prompt can empty it. Leash puts the spending limits inside the Stellar account itself.
+
+2
+00:00:10,270 --> 00:00:24,648
+The owner sets a budget of ten U S D C, caps merchant A at six and merchant B at eight, and lets the agent do nothing else. OpenZeppelin provides the account and budget limit. Our policy adds the merchant rules.
+
+3
+00:00:26,050 --> 00:00:32,232
+First, the agent pays merchant A six U S D C. Both policies approve, and it settles.
+
+4
+00:00:33,630 --> 00:00:41,406
+Then it tries three payments it should not be able to make. Each one is submitted anyway, so the refusal is recorded on the ledger.
+
+5
+00:00:42,800 --> 00:00:46,416
+One U S D C to an unlisted address. It fails.
+
+6
+00:00:47,820 --> 00:00:51,702
+One more to merchant A. It fails: A has had its full six.
+
+7
+00:00:53,100 --> 00:00:58,813
+Five to merchant B. B has room, but the budget has only four left, so it fails too.
+
+8
+00:01:00,210 --> 00:01:15,511
+Agents also buy over x four oh two. The merchant answers payment required, the smart account signs, and the paid request succeeds. We ran this facilitator ourselves, on localhost. It is the released code, not a hosted service.
+
+9
+00:01:16,910 --> 00:01:23,598
+The settlement is on Testnet. This account carries the merchant policy only, for a reason I will come to.
+
+10
+00:01:24,990 --> 00:01:36,399
+Anyone can check this without a key. The verifier reads the ledger: the deployed code, the agent's rules, each amount and recipient, and the error inside every failed payment.
+
+11
+00:01:37,810 --> 00:01:41,638
+The same four outcomes also run offline, in one command.
+
+12
+00:01:44,810 --> 00:02:03,261
+What is unfinished. No hosted facilitator has settled for us: the public one refused on its fee ceiling. And its verifier rejects the event the budget policy emits, so x four oh two and the overall budget do not combine yet. There is no owner interface and no audit. That is Leash.

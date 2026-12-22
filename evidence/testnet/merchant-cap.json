@@ -1,7 +1,7 @@
 {
   "kind": "refusal",
   "provenance": "operator-observation",
-  "reviewedAt": "2026-12-22T12:28:52Z",
+  "reviewedAt": "2026-12-22T13:07:27Z",
   "source": "https://soroban-testnet.stellar.org",
   "purpose": "merchantCap",
   "mode": "ledger",
@@ -29,8 +29,8 @@
     "globalSpent": "60000000",
     "merchantSpent": "60000000"
   },
-  "tx": "c15dd440074488bf3606b13185bedb27d04b40c50d3a54c5d781d7f7a78aabaf",
-  "ledger": 6383775,
+  "tx": "74ab5bd5f8c45729c930c91840b43989a881fb17fa77d2b05514ae6219ed97e1",
+  "ledger": 6384238,
   "rpc": {
     "network": "stellar:testnet",
     "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
@@ -43,7 +43,7 @@
       "code": "MerchantCap"
     },
     "outcome": "FAILED",
-    "tx": "c15dd440074488bf3606b13185bedb27d04b40c50d3a54c5d781d7f7a78aabaf",
-    "ledger": 6383775
+    "tx": "74ab5bd5f8c45729c930c91840b43989a881fb17fa77d2b05514ae6219ed97e1",
+    "ledger": 6384238
   }
 }

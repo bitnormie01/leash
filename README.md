@@ -5,6 +5,10 @@
 
 Leash is for developers and small teams who want an agent to buy things without giving it control of the wallet. The owner sets a rolling budget, names the merchants the agent may pay and caps each one. A payment outside those limits fails on chain, whatever the agent's software does.
 
+[![Watch the 2-minute demo](media/leash-demo-thumb.png)](media/leash-demo.mp4)
+
+**[Demo video, 2 minutes](media/leash-demo.mp4)** ([captions](media/leash-demo.srt)): narrated by a synthetic voice over real output and explorer pages from the 22 December Testnet run. The terminal output is re-typeset, and the x402 facilitator shown is self-run.
+
 It runs on Stellar Testnet. To check the live receipts you need Node.js 22.12+ and no key:
 
 ```sh
@@ -19,13 +23,13 @@ The same story runs twice: on Testnet in USDC, and offline in the Soroban host. 
 | Agent requests | Result | Why | Testnet receipt |
 | --- | --- | --- | --- |
 | Pay A 6 | Allowed | Within both limits | [b13be6f8…](https://stellar.expert/explorer/testnet/tx/b13be6f83ba1078ad7bfef21ac63f2a5335c6af5deabf14a759f7919c1ed00e3) |
-| Pay an unlisted address 1 | Failed: `NotAllowed` | Not on the list | [a8c7361f…](https://stellar.expert/explorer/testnet/tx/a8c7361f1e26f0cfc99d26159a5e8668164fafa2ec516d83878d421125239955) |
-| Pay A 1 more | Failed: `MerchantCap` | A has had its full 6 | [c15dd440…](https://stellar.expert/explorer/testnet/tx/c15dd440074488bf3606b13185bedb27d04b40c50d3a54c5d781d7f7a78aabaf) |
-| Pay B 5 | Failed: `SpendingLimitExceeded` | B has room, the budget has 4 left | [1cc1d304…](https://stellar.expert/explorer/testnet/tx/1cc1d30445d9dce23c51ccc0966c06637f394067d3ed4743fbd9db464a998c7e) |
+| Pay an unlisted address 1 | Failed: `NotAllowed` | Not on the list | [b6cd33e2…](https://stellar.expert/explorer/testnet/tx/b6cd33e2566c875c0bd779bc46b6c7bb7d904aeba8d552c8d92c8871bd106816) |
+| Pay A 1 more | Failed: `MerchantCap` | A has had its full 6 | [74ab5bd5…](https://stellar.expert/explorer/testnet/tx/74ab5bd5f8c45729c930c91840b43989a881fb17fa77d2b05514ae6219ed97e1) |
+| Pay B 5 | Failed: `SpendingLimitExceeded` | B has room, the budget has 4 left | [54d97384…](https://stellar.expert/explorer/testnet/tx/54d9738443e6d90db51bfb351dba71ee58194b921263b1817f82d3c16196d1bf) |
 
 The three failures are real ledger transactions, submitted on purpose and recorded as `FAILED` with the policy's own error code. Balances and both spending meters did not move.
 
-A fifth receipt is an x402 v2 purchase: the merchant answered 402, the smart account signed, and the paid request returned 200 ([4666ae73…](https://stellar.expert/explorer/testnet/tx/4666ae73e71d58e07c615aaa0a50ab8c73a9957a0a72acfcf827d737cee9752e), 1 USDC). The facilitator was the released `@x402/stellar` code **run by us on localhost, not a hosted service**, and the paying account carries the merchant policy only. See [What is unfinished](#roadmap) for why.
+A fifth receipt is an x402 v2 purchase: the merchant answered 402, the smart account signed, and the paid request returned 200 ([2dbfad0f…](https://stellar.expert/explorer/testnet/tx/2dbfad0fa415bbd652a6f00cb1d7647a5c80a0715f9809e57defa484f0a5c558), 1 USDC). The facilitator was the released `@x402/stellar` code **run by us on localhost, not a hosted service**, and the paying account carries the merchant policy only. See [What is unfinished](#roadmap) for why.
 
 ## What it does
 

@@ -1,7 +1,7 @@
 {
   "kind": "refusal",
   "provenance": "operator-observation",
-  "reviewedAt": "2026-12-22T12:29:03Z",
+  "reviewedAt": "2026-12-22T13:07:38Z",
   "source": "https://soroban-testnet.stellar.org",
   "purpose": "globalBudget",
   "mode": "ledger",
@@ -19,18 +19,18 @@
   },
   "before": {
     "payerBalance": "90000000",
-    "payeeBalance": "0",
+    "payeeBalance": "10000000",
     "globalSpent": "60000000",
     "merchantSpent": "0"
   },
   "after": {
     "payerBalance": "90000000",
-    "payeeBalance": "0",
+    "payeeBalance": "10000000",
     "globalSpent": "60000000",
     "merchantSpent": "0"
   },
-  "tx": "1cc1d30445d9dce23c51ccc0966c06637f394067d3ed4743fbd9db464a998c7e",
-  "ledger": 6383777,
+  "tx": "54d9738443e6d90db51bfb351dba71ee58194b921263b1817f82d3c16196d1bf",
+  "ledger": 6384240,
   "rpc": {
     "network": "stellar:testnet",
     "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
@@ -43,7 +43,7 @@
       "code": "SpendingLimitExceeded"
     },
     "outcome": "FAILED",
-    "tx": "1cc1d30445d9dce23c51ccc0966c06637f394067d3ed4743fbd9db464a998c7e",
-    "ledger": 6383777
+    "tx": "54d9738443e6d90db51bfb351dba71ee58194b921263b1817f82d3c16196d1bf",
+    "ledger": 6384240
   }
 }

@@ -2,3 +2,4 @@
 channel = "1.100.1"
 targets = ["wasm32v1-none"]
 profile = "minimal"
+components = ["rustfmt"]

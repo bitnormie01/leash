@@ -1,14 +1,28 @@
 {
-  "name": "leash-payments",
-  "version": "0.1.0",
+  "name": "leash",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.12" },
-  "scripts": { "test": "node --test payments/*.test.mjs", "verify:testnet": "node scripts/testnet/verify.mjs" },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node build.mjs",
+    "console": "node build.mjs && node src/serve.js",
+    "demo": "node src/demo.js",
+    "shop": "node src/merchant.js",
+    "verify": "node src/verify.js"
+  },
   "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
     "@stellar/stellar-sdk": "17.4.0",
     "@x402/core": "2.34.0",
     "@x402/stellar": "2.34.0",
-    "smart-account-kit": "0.11.1"
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "buffer": "6.0.3",
+    "esbuild": "0.28.2"
   }
 }

@@ -1,0 +1,65 @@
+{
+  "network": "stellar:testnet",
+  "recordedAt": "2026-12-22T22:09:18.350Z",
+  "policy": "CCFJGWAJALPXZAJNUOUK6EYIMENPIKBYRILRSP6S4LADRRFRA4MLCNI6",
+  "account": "CADFDG4HTUW5PJUXNPBO2EE4I3ETYYDZKGM7XKYHYXPBR7RJFHT57NU3",
+  "ruleId": 1,
+  "budget": "5",
+  "expiresAtLedger": 6511706,
+  "payees": {
+    "shopA": "GC7TJMXAUGMJR6P6MSYMY6XVVBIUNCAJ3USFSMMEIOASHUANJ3XZWZHU",
+    "shopB": "GADO6R3W4UBZRPPMMBSMC6KLZWFND7EJ4YGVYRWAYOGHAZHSQWUGRAZN",
+    "unlisted": "GDMQM63WCGCFY2TO6Z7KE6BDXKDDVQJFTQJQ3PBSIR2XIAD62QDBCEHP"
+  },
+  "setup": {
+    "createTx": "ae79bb59025276410b1742ffcaa7417e706a68d890fe1230046e5e911b75df25",
+    "fundTx": "b738d18ef46c138f8ed6c4b4a40161a986317c6f37e116648b93ce2cfe53c676",
+    "leashTx": "0d821f74102b10d5792560af89e832d85a7ab42081aac7710d7cb7215e6d11b6",
+    "rentTx": "b2cbd293534fc84050aae00f0c276ca4b21b7d8d01d282e289c550cdb2460f41"
+  },
+  "facilitator": "https://www.x402.org/facilitator",
+  "purchases": [
+    {
+      "tx": "78e4dd82d1b6fa63c5075b50a08c14658f808565b301569bf8e4639446fe4575",
+      "to": "GC7TJMXAUGMJR6P6MSYMY6XVVBIUNCAJ3USFSMMEIOASHUANJ3XZWZHU",
+      "amount": "1",
+      "feeXlm": "0.0014"
+    },
+    {
+      "tx": "daf61a521461adebda4e04d304c5ae26396dc74cabf47232bb1558fde0b102da",
+      "to": "GC7TJMXAUGMJR6P6MSYMY6XVVBIUNCAJ3USFSMMEIOASHUANJ3XZWZHU",
+      "amount": "3",
+      "feeXlm": "0.0014"
+    },
+    {
+      "tx": "b3664aa812a2913068aa19ecc9d8e44bd9464ca973c7da997b2159e37f467efc",
+      "to": "GADO6R3W4UBZRPPMMBSMC6KLZWFND7EJ4YGVYRWAYOGHAZHSQWUGRAZN",
+      "amount": "1",
+      "feeXlm": "0.0014"
+    }
+  ],
+  "refusals": [
+    {
+      "tx": "05315da3428b0ac467f437b865639058f54a09622887e11fe539317ae5287dde",
+      "to": "GDMQM63WCGCFY2TO6Z7KE6BDXKDDVQJFTQJQ3PBSIR2XIAD62QDBCEHP",
+      "amount": "1",
+      "code": 5,
+      "error": "PayeeNotAllowed"
+    },
+    {
+      "tx": "d6776f19409bd9904858c832d04c391e08f3fb45aec56b1e436f8156a05919d4",
+      "to": "GC7TJMXAUGMJR6P6MSYMY6XVVBIUNCAJ3USFSMMEIOASHUANJ3XZWZHU",
+      "amount": "1",
+      "code": 6,
+      "error": "PayeeCapExceeded"
+    },
+    {
+      "tx": "ae970f12163e2b6b163d11abae005fae6704d7883444ae69154a9674e725c43b",
+      "to": "GADO6R3W4UBZRPPMMBSMC6KLZWFND7EJ4YGVYRWAYOGHAZHSQWUGRAZN",
+      "amount": "3",
+      "code": 7,
+      "error": "BudgetExceeded"
+    }
+  ],
+  "revokeTx": "7ab30b8ee6fdf518e3d19ec4fb4d30ea506e5136562452439bcea2f52affefe9"
+}

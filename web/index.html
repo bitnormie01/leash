@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leash · spending limits for your AI agent (Testnet)</title>
+<style>
+  :root { color-scheme: light dark; --line: #8884; --accent: #2f6fdd; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 0 auto; padding: 1rem; }
+  section { border: 1px solid var(--line); border-radius: 10px; padding: 0 1rem 1rem; margin: 1rem 0; }
+  input, button { font: inherit; padding: .45rem .7rem; border-radius: 7px; border: 1px solid var(--line); }
+  button { cursor: pointer; background: var(--accent); color: #fff; border: 0; }
+  button.quiet { background: transparent; color: inherit; border: 1px solid var(--line); }
+  button.danger { background: #b3261e; }
+  button:disabled { opacity: .5; cursor: wait; }
+  label { display: block; margin: .5rem 0; }
+  .row { display: flex; gap: .5rem; flex-wrap: wrap; align-items: end; }
+  .row input.wide { flex: 1; min-width: 14rem; }
+  input.num { width: 6rem; }
+  code { font-size: .82rem; overflow-wrap: anywhere; }
+  progress { width: 100%; height: .8rem; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+  td, th { text-align: left; border-bottom: 1px solid var(--line); padding: .3rem; }
+  #note { position: sticky; bottom: 0; background: Canvas; border-top: 1px solid var(--line); padding: .5rem 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1>Leash</h1>
+<p>Give your AI agent an allowance on Stellar. Your smart account refuses anything past it, and you can take it back.
+<strong>Testnet only. Test money.</strong></p>
+
+<section id="s-owner">
+  <h2>1. Your account</h2>
+  <p>A passkey on this device becomes the only owner of a new smart account. This page also keeps a throwaway
+  <em>fee key</em> in this browser: it pays network fees and has no power over the account.</p>
+  <button id="create">Create passkey and account</button>
+  <button id="forget" class="quiet" hidden>Forget this browser's data</button>
+  <p id="account"></p>
+</section>
+
+<section id="s-leash" hidden>
+  <h2>2. The leash</h2>
+  <form id="leash">
+    <div class="row">
+      <label>Total budget (USDC)<br><input class="num" name="budget" value="5" required></label>
+      <label>Expires in (days, up to 30)<br><input class="num" name="days" type="number" min="1" max="30" value="7" required></label>
+    </div>
+    <p>Approved payees. Anyone not listed is refused.</p>
+    <div class="row"><input class="wide" name="to0" placeholder="G... address" required><input class="num" name="cap0" value="4" aria-label="cap 1" required></div>
+    <div class="row"><input class="wide" name="to1" placeholder="G... address (optional)"><input class="num" name="cap1" value="3" aria-label="cap 2"></div>
+    <div class="row"><input class="wide" name="to2" placeholder="G... address (optional)"><input class="num" name="cap2" value="2" aria-label="cap 3"></div>
+    <p><button type="button" id="shops" class="quiet">Make two test shops</button>
+      <button type="submit">Approve leash with passkey</button></p>
+  </form>
+</section>
+
+<section id="s-watch">
+  <h2>3. Watch and revoke</h2>
+  <form id="watch" class="row">
+    <input class="wide" name="account" placeholder="smart account C..." aria-label="account">
+    <input class="num" name="rule" type="number" min="1" value="1" aria-label="rule id">
+    <button class="quiet">Watch (read only)</button>
+  </form>
+  <div id="meters" hidden>
+    <p><strong id="headline"></strong></p>
+    <progress id="bar" max="1" value="0"></progress>
+    <p id="expiry"></p>
+    <table><thead><tr><th>Payee</th><th>Spent</th><th>Cap</th></tr></thead><tbody id="payees"></tbody></table>
+    <h3>Payments from this account</h3>
+    <table><tbody id="history"></tbody></table>
+    <p><small>History covers the last day, from the public RPC. Refused attempts move no money and are not listed.</small></p>
+    <p id="owner-actions" hidden>
+      <button id="revoke" class="danger">Revoke with passkey</button>
+      <button id="download" class="quiet">Download agent config (leash.json)</button>
+    </p>
+    <p id="agent-help" hidden><small>The config holds the agent's demo key. It can spend only what is above.
+      Run <code>LEASH_CONFIG=leash.json node src/mcp.js</code> as an MCP server.</small></p>
+  </div>
+</section>
+<p id="note" role="status"></p>
+<p><a href="https://github.com/bitnormie01/leash">Source and instructions</a></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>

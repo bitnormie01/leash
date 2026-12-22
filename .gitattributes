@@ -1,2 +1,4 @@
 # A CRLF checkout breaks the shell entry point.
 *.sh text eol=lf
+docs/** -diff
+docs/** text eol=lf

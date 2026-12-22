@@ -1,8 +1,8 @@
-# Operator secrets are never inputs to a worker or Git.
 /.env
 /.env.*
-!/.env.example
 /target/
 /node_modules/
-/artifacts/private/
+/artifacts/
 /test_snapshots/
+/contracts/*/test_snapshots/
+/leash.json

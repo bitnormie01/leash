@@ -134,4 +134,4 @@ Next: an upstream change to the x402 verifier, a hosted settlement once fees all
 
 ## License
 
-The project code is not yet licensed for reuse.
+The project code is released under the [MIT License](LICENSE). Dependencies keep their own licenses.

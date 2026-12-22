@@ -33,8 +33,9 @@ def fixture(kind, mode="simulation", purpose="unknownMerchant"):
         return dict(**meta, expected=facts, tx=finalized["tx"],
                     rpc={**copy.deepcopy(facts), **finalized})
     if kind == "refusal":
-        quote["amount"] = "10000000" if purpose == "unknownMerchant" else "50000000"
-        error = dict(policy=MERCHANT, policyType="MerchantLimits", code="NotAllowed")
+        quote["amount"] = "50000000" if purpose == "globalBudget" else "10000000"
+        error = dict(policy=MERCHANT, policyType="MerchantLimits",
+                     code="MerchantCap" if purpose == "merchantCap" else "NotAllowed")
         if purpose == "globalBudget":
             error = dict(policy=GLOBAL, policyType="SpendingLimit", code="SpendingLimitExceeded")
         state = dict(payerBalance="990000000", payeeBalance="100000000",
@@ -48,8 +49,9 @@ def fixture(kind, mode="simulation", purpose="unknownMerchant"):
                     before=state.copy(), after=state.copy(), rpc=observation,
                     **({"tx": observation["tx"], "ledger": observation["ledger"]} if mode == "ledger" else {}))
     r = dict(**meta, quote=quote, rpc={**quote, **finalized})
-    if kind == "hosted":
-        r.update(resource="https://merchant.invalid/report", facilitator="https://facilitator.invalid",
+    if kind in ("hosted", "selfhosted"):
+        facilitator = "https://localhost:8444" if kind == "selfhosted" else "https://facilitator.invalid"
+        r.update(resource="https://merchant.invalid/report", facilitator=facilitator,
                  prepaymentStatus=402, verify=dict(valid=True), settle=dict(success=True, tx=finalized["tx"]),
                  paidHttpStatus=200)
     return r
@@ -61,10 +63,10 @@ class TestProof(unittest.TestCase):
             validate_record(r, kind or r["kind"])
 
     def test_all_supported_shapes(self):
-        for kind in ("deploy", "direct", "hosted"):
+        for kind in ("deploy", "direct", "hosted", "selfhosted"):
             self.assertIsNone(validate_record(fixture(kind), kind))
         for mode in ("simulation", "ledger"):
-            for purpose in ("unknownMerchant", "globalBudget"):
+            for purpose in ("unknownMerchant", "merchantCap", "globalBudget"):
                 self.assertIsNone(validate_record(fixture("refusal", mode, purpose), "refusal"))
 
     def test_incomplete_or_mismatched_receipts(self):
@@ -87,6 +89,12 @@ class TestProof(unittest.TestCase):
         self.bad(r, "hosted")
         self.bad(r, "direct")
         self.bad(fixture("direct"), "hosted")
+
+    def test_self_run_never_passes_as_hosted(self):
+        for kind, other in (("hosted", "selfhosted"), ("selfhosted", "hosted")):
+            r = fixture(kind)
+            r["kind"] = other
+            self.bad(r, other)
 
     def test_hosted_http_and_facilitator(self):
         for key, value in (("verify", {"valid": 1}), ("settle", {"success": False, "tx": "1"*64}),

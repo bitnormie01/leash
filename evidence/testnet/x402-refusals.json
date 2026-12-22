@@ -1,0 +1,44 @@
+[
+  {
+    "facilitator": "https://www.x402.org/facilitator",
+    "selfRun": false,
+    "network": "stellar:testnet",
+    "payer": "CCZCB4E2EVAPI2OOP6QMJOLUIYKU5DRTYLOEZGYRPOT4LQOTNS6JDTH4",
+    "agentRulePolicies": [
+      "merchant"
+    ],
+    "observedAt": "2026-12-22T12:29:50Z",
+    "resourceStatuses": [
+      402,
+      402
+    ],
+    "verify": {
+      "isValid": false,
+      "invalidReason": "invalid_exact_stellar_payload_fee_exceeds_maximum",
+      "payer": "CCZCB4E2EVAPI2OOP6QMJOLUIYKU5DRTYLOEZGYRPOT4LQOTNS6JDTH4",
+      "invalidMessage": "simulation-derived fee 6602599 stroops exceeds ceiling 50000 stroops"
+    },
+    "settled": false
+  },
+  {
+    "facilitator": "https://localhost:8444",
+    "selfRun": true,
+    "network": "stellar:testnet",
+    "payer": "CBZFAKFYDCJWKDJ2RDKUNKDMB5HJE2LQVHBRVP3TKFB5IRRFWD4VZSJS",
+    "agentRulePolicies": [
+      "spending-limit",
+      "merchant"
+    ],
+    "observedAt": "2026-12-22T12:30:05Z",
+    "resourceStatuses": [
+      402,
+      402
+    ],
+    "verify": {
+      "isValid": false,
+      "invalidReason": "invalid_exact_stellar_payload_event_not_transfer",
+      "payer": "CBZFAKFYDCJWKDJ2RDKUNKDMB5HJE2LQVHBRVP3TKFB5IRRFWD4VZSJS"
+    },
+    "settled": false
+  }
+]

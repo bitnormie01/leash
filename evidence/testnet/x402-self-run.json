@@ -1,0 +1,34 @@
+{
+  "kind": "selfhosted",
+  "provenance": "operator-observation",
+  "reviewedAt": "2026-12-22T12:29:32Z",
+  "source": "https://soroban-testnet.stellar.org",
+  "resource": "https://localhost:8443/report",
+  "facilitator": "https://localhost:8444",
+  "prepaymentStatus": 402,
+  "quote": {
+    "network": "stellar:testnet",
+    "payer": "CCZCB4E2EVAPI2OOP6QMJOLUIYKU5DRTYLOEZGYRPOT4LQOTNS6JDTH4",
+    "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "payTo": "GBKMKY774MRHGVVQJUYUGFJX55GR6E4KYAQGMADYQY53TZS3ZUXGIVMZ",
+    "amount": "10000000"
+  },
+  "verify": {
+    "valid": true
+  },
+  "settle": {
+    "success": true,
+    "tx": "4666ae73e71d58e07c615aaa0a50ab8c73a9957a0a72acfcf827d737cee9752e"
+  },
+  "paidHttpStatus": 200,
+  "rpc": {
+    "network": "stellar:testnet",
+    "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "payer": "CCZCB4E2EVAPI2OOP6QMJOLUIYKU5DRTYLOEZGYRPOT4LQOTNS6JDTH4",
+    "payTo": "GBKMKY774MRHGVVQJUYUGFJX55GR6E4KYAQGMADYQY53TZS3ZUXGIVMZ",
+    "amount": "10000000",
+    "outcome": "SUCCESS",
+    "tx": "4666ae73e71d58e07c615aaa0a50ab8c73a9957a0a72acfcf827d737cee9752e",
+    "ledger": 6383783
+  }
+}

@@ -1,30 +1,42 @@
 <!-- readme-schema: R2-contract-protocol v1 + event-overlay -->
 # Leash
 
-Leash is for developers who want an agent to buy a resource without giving it control of the wallet. The owner sets a rolling budget, chooses which merchants the agent may pay, and sets a cap for each. The demo tests those limits locally and exercises the x402 payment request separately.
+**A spending leash for AI agents on Stellar: a budget, an approved-merchant list and a cap per merchant, enforced by the smart account itself.**
+
+Leash is for developers and small teams who want an agent to buy things without giving it control of the wallet. The owner sets a rolling budget, names the merchants the agent may pay and caps each one. A payment outside those limits fails on chain, whatever the agent's software does.
+
+It runs on Stellar Testnet. To check the live receipts you need Node.js 22.12+ and no key:
+
+```sh
+npm ci --ignore-scripts
+npm run verify:testnet
+```
 
 ## Demo
 
-The local account starts with a budget of 10 **token base units**. Merchant A has a cap of 6, B a cap of 8. Read the four `LOCAL_SOROBAN` results in order:
+The same story runs twice: on Testnet in USDC, and offline in the Soroban host. Budget 10, merchant A capped at 6, merchant B at 8.
 
-| Agent requests | Result | Why |
-| --- | --- | --- |
-| Pay A 6 | Allowed | Payer balance falls by 6; A’s rises by 6. |
-| Pay an unlisted merchant | Denied | The recipient is not on the list. |
-| Pay A 1 more | `MerchantCap` | A has already received its full 6. |
-| Pay B 5 | `SpendingLimitExceeded` | B has room, but the agent has only 4 left. |
+| Agent requests | Result | Why | Testnet receipt |
+| --- | --- | --- | --- |
+| Pay A 6 | Allowed | Within both limits | [b13be6f8…](https://stellar.expert/explorer/testnet/tx/b13be6f83ba1078ad7bfef21ac63f2a5335c6af5deabf14a759f7919c1ed00e3) |
+| Pay an unlisted address 1 | Failed: `NotAllowed` | Not on the list | [a8c7361f…](https://stellar.expert/explorer/testnet/tx/a8c7361f1e26f0cfc99d26159a5e8668164fafa2ec516d83878d421125239955) |
+| Pay A 1 more | Failed: `MerchantCap` | A has had its full 6 | [c15dd440…](https://stellar.expert/explorer/testnet/tx/c15dd440074488bf3606b13185bedb27d04b40c50d3a54c5d781d7f7a78aabaf) |
+| Pay B 5 | Failed: `SpendingLimitExceeded` | B has room, the budget has 4 left | [1cc1d304…](https://stellar.expert/explorer/testnet/tx/1cc1d30445d9dce23c51ccc0966c06637f394067d3ed4743fbd9db464a998c7e) |
 
-Every refusal leaves balances and spending counters unchanged. The last line, `OFFLINE_FIXTURE`, labels the separate x402 challenge and paid-retry test. It is not a transaction receipt.
+The three failures are real ledger transactions, submitted on purpose and recorded as `FAILED` with the policy's own error code. Balances and both spending meters did not move.
 
-Video: TBD-post-build:demo-video-url
+A fifth receipt is an x402 v2 purchase: the merchant answered 402, the smart account signed, and the paid request returned 200 ([4666ae73…](https://stellar.expert/explorer/testnet/tx/4666ae73e71d58e07c615aaa0a50ab8c73a9957a0a72acfcf827d737cee9752e), 1 USDC). The facilitator was the released `@x402/stellar` code **run by us on localhost, not a hosted service**, and the paying account carries the merchant policy only. See [What is unfinished](#roadmap) for why.
 
 ## What it does
 
-The owner’s management rule is separate from the agent’s token-transfer rule. The agent can request a direct transfer from the smart account to an approved merchant; it cannot change its limits or switch tokens.
+- The owner's rule manages the account. The agent's rule can only call `transfer` on Testnet USDC, so it cannot change limits, add signers or switch tokens.
+- A custom Soroban policy, [`merchant-policy`](contracts/merchant-policy/src/policy.rs), allows only listed recipients and caps the total each one receives in a rolling window.
+- OpenZeppelin's released spending-limit policy caps the total across all merchants. Both policies must approve every debit.
+- An x402 client binds one signature to one reviewed offer: URL, network, token, amount and recipient.
 
 ## Quickstart
 
-From the checkout root, use a POSIX shell, native Rust with Cargo (tested with Rust 1.100.1), Node.js 22.12+ with npm, and Python 3.11+. With network access, prepare the locked dependencies once:
+From the checkout root, in a POSIX shell (Git Bash on Windows), with Rust via `rustup` (the [toolchain file](rust-toolchain.toml) selects 1.100.1), Node.js 22.12+ with npm, and Python 3.11+ as `python3`. Prepare the locked dependencies once, with network access:
 
 ```sh
 cargo fetch --locked
@@ -37,25 +49,39 @@ Then run the demo offline:
 sh scripts/demo.sh
 ```
 
-No wallet, credentials, environment variables, faucet or Stellar CLI are needed for the demo.
+No wallet, credentials, environment variables, faucet or Stellar CLI are needed. It runs the composed account tests in the native Soroban host (the four `LOCAL_SOROBAN` lines, in base units rather than USDC), the offline x402 tests and the receipt-validator tests. The last line, `OFFLINE_FIXTURE`, labels the offline x402 test; it is not a receipt.
 
 ## Built at Stellar Hacks: Full Orbit
 
-The event build includes the [merchant policy](contracts/merchant-policy/src/policy.rs), [composed account tests](contracts/merchant-policy/tests/composed.rs), [Stellar x402 bridge](payments/stellar-bridge.mjs) and [receipt validator](tools/proof.py). The account and global spending-limit logic come from OpenZeppelin; Leash adds the merchant controls.
+Built during the event: the [merchant policy](contracts/merchant-policy/src/policy.rs), [composed account tests](contracts/merchant-policy/tests/composed.rs), [Stellar x402 bridge](payments/stellar-bridge.mjs), [Testnet scripts](scripts/testnet/) and [receipt validator](tools/proof.py). The smart account, spending-limit policy and Ed25519 verifier are OpenZeppelin's; the x402 protocol code is from x402. `build-system-main/` and the planning documents under `docs/` are the process kit used to build this, not part of the product.
 
 ## Contract addresses
 
-No verified Testnet contract IDs: TBD-post-build:testnet-contract-ids
+Stellar Testnet. Full record: [`evidence/testnet/contracts.json`](evidence/testnet/contracts.json).
+
+| Contract | ID | Code |
+| --- | --- | --- |
+| Merchant policy | [`CAJYSCUPWDHQHRVSL5JLNE7H5NL5LZCBSYHHSG2EHESGTHCLLIOOY7CT`](https://stellar.expert/explorer/testnet/contract/CAJYSCUPWDHQHRVSL5JLNE7H5NL5LZCBSYHHSG2EHESGTHCLLIOOY7CT) | this repo, `792fe614…` |
+| Budget account (both policies) | [`CBZFAKFYDCJWKDJ2RDKUNKDMB5HJE2LQVHBRVP3TKFB5IRRFWD4VZSJS`](https://stellar.expert/explorer/testnet/contract/CBZFAKFYDCJWKDJ2RDKUNKDMB5HJE2LQVHBRVP3TKFB5IRRFWD4VZSJS) | OpenZeppelin v0.8.0 |
+| x402 account (merchant policy) | [`CCZCB4E2EVAPI2OOP6QMJOLUIYKU5DRTYLOEZGYRPOT4LQOTNS6JDTH4`](https://stellar.expert/explorer/testnet/contract/CCZCB4E2EVAPI2OOP6QMJOLUIYKU5DRTYLOEZGYRPOT4LQOTNS6JDTH4) | OpenZeppelin v0.8.0 |
+| Spending-limit policy | [`CC3CEYQAP6NPNFIYSWL5MVZRCPJZGWX4XO7WDEJOUVGO2FZX5OONYPA5`](https://stellar.expert/explorer/testnet/contract/CC3CEYQAP6NPNFIYSWL5MVZRCPJZGWX4XO7WDEJOUVGO2FZX5OONYPA5) | OpenZeppelin, published instance |
+| Ed25519 verifier | [`CAAVTMCBXEIBPR64EAASKFXERVPYFZA2JYP5A3BG6PESWEFUJX5IHKN4`](https://stellar.expert/explorer/testnet/contract/CAAVTMCBXEIBPR64EAASKFXERVPYFZA2JYP5A3BG6PESWEFUJX5IHKN4) | OpenZeppelin, published instance |
+
+`npm run verify:testnet` reads the ledger and checks the code hashes, both agent rules, every receipt's amount and recipient, and the policy error inside each failed transaction. It reads diagnostics from the public RPC, which keeps them for about a week; after that Horizon still shows each transaction and its `FAILED` status.
 
 ## How it works
 
-Both policies must approve the same transfer. The global limit and each merchant cap count debits over the last 17,280 ledgers, not a calendar day: a debit at ledger L expires at L + 17,280, not at midnight. Each rule supports up to 8 merchants and 32 live debits per merchant. Even with money left, a 33rd live debit returns `HistoryFull`; it cannot displace an earlier payment.
+Both policies must approve the same transfer. The budget and each merchant cap count debits over the last 17,280 ledgers (about a day), not a calendar day: a debit at ledger L expires at L + 17,280. Each rule supports up to 8 merchants and 32 live debits per merchant. Even with money left, a 33rd live debit returns `HistoryFull`; it cannot displace an earlier payment.
 
-The x402 v2 client checks the requested URL, Testnet USDC asset, network, exact amount and recipient before authorizing one paid retry. The fixture uses the released client with an injected signer and facilitator; no hosted service settles it.
+The x402 v2 client checks the requested URL, Testnet USDC asset, network, exact amount and recipient before authorizing one paid retry, and never retries on its own.
 
 ## Security notes
 
-The native Soroban host runs the token transfer and released account and spending-limit logic. Test-only in-host delegates stand in for the owner’s and agent’s consent; no personal keys sign. The code has not been audited. Local refusals are not on-chain failures: that label requires an admitted, failed ledger transaction, a matching policy diagnostic and unchanged balances and spending counters.
+- Unaudited prototype. Testnet only; do not use it to hold real funds.
+- The keys behind the Testnet accounts were disposable and are not in this repository.
+- The offline tests replace the owner's and agent's signatures with test delegates inside the host. The Testnet receipts use real Ed25519 signatures.
+- The agent key can spend up to the limits until the owner removes its rule. Limits bound the loss; they do not prevent misuse within them.
+- The x402 account has per-merchant caps but no overall budget.
 
 ## Build & test
 
@@ -65,26 +91,43 @@ npm test
 python3 -m unittest discover -s tests
 ```
 
-The native suite covers 2 arithmetic, 8 policy and 4 composed-account tests. Only rebuilding the policy WASM requires the `wasm32v1-none` target and Stellar CLI 30.0.1:
+14 Rust tests (2 arithmetic, 8 policy, 4 composed-account), 21 Node tests and 10 Python tests. Rebuilding the WASM also needs [Stellar CLI](https://developers.stellar.org/docs/tools/cli) 30.0.1:
 
 ```sh
 stellar contract build --locked --package merchant-policy --profile release
 ```
 
-The checked build used Soroban SDK 28.0.0 and stellar-accounts 0.8.0. Its Protocol 28 module is 12,045 bytes and exports `install`, `enforce`, `uninstall` and `snapshot`. SHA-256: `792fe614e7cc438d67a55da1fd68f87b5061a25930aba399fb5406127bd81b45`.
+The result is 12,045 bytes, SHA-256 `792fe614e7cc438d67a55da1fd68f87b5061a25930aba399fb5406127bd81b45`, exporting `install`, `enforce`, `uninstall` and `snapshot`. It is pinned to soroban-sdk 28.0.0 and stellar-accounts 0.8.0, the release the deployed account runs.
 
 ## Deploy
 
-This checkout is private. Neither a direct Testnet transfer nor a hosted x402 settlement has been verified. The [operator entry points](payments/operator.mjs) take explicit configuration and a local signer, not keys from a CLI or environment. Live receipts: TBD-post-build:verified-testnet-receipts
+To reproduce the whole Testnet run with your own throwaway accounts, after the build above (`openssl` is needed for the local x402 HTTPS certificate):
+
+```sh
+node scripts/testnet/deploy.mjs
+node scripts/testnet/pay.mjs
+node scripts/testnet/x402.mjs --self-run
+npm run verify:testnet
+```
+
+These scripts overwrite `evidence/testnet/` with your own receipts. Keys are generated into the git-ignored `artifacts/private/`; Friendbot and the Testnet order book supply XLM and USDC, so nothing costs money. The only environment variable is the optional `X402_FACILITATOR_URL`, which selects a hosted facilitator when you omit `--self-run`.
+
+Testnet rent is high at the moment: uploading this 12 KB contract cost about 950 test XLM, more than the 32-bit transaction fee field can hold (429 XLM). `stellar contract deploy` therefore fails; the [scripts](scripts/testnet/lib.mjs) wrap such a transaction in a fee bump, whose fee is 64-bit.
 
 ## How to run
 
-After Quickstart, `sh scripts/demo.sh` runs the native composed tests, 10 offline JavaScript tests and 7 Python receipt-validator tests. It takes no arguments and has no live mode. A failed check exits nonzero instead of printing the final fixture label.
+Setup: the two commands under [Quickstart](#quickstart). Demo: `sh scripts/demo.sh` (offline, no arguments, nonzero exit on any failed check). Live evidence: `npm run verify:testnet`. No environment variables or secrets.
 
 ## Roadmap
 
-Verify the deployed account and rule, then a direct transfer and refusal receipts. Verify hosted x402 separately by matching the facilitator result and paid HTTP response to the actual Testnet transfer. Keep any later recording or release clear about which of these checks passed.
+What is unfinished, plainly:
+
+- **No hosted x402 settlement.** The public facilitator at `x402.org` refused the smart-account payment: simulated fee 6,602,599 stroops against its 50,000 ceiling, mostly state rent ([record](evidence/testnet/x402-refusals.json)).
+- **x402 and the overall budget do not combine yet.** The released x402 Stellar verifier (checked in 2.34.0 and 2.35.0) rejects a payment that emits any contract event besides the transfer, and OpenZeppelin's spending-limit policy emits one. So the x402 account uses the merchant policy alone, which emits none. The fix belongs upstream: the verifier would need to allow events from the payer's own policies.
+- No owner interface; the scripts are the operator path. No audit, no mainnet.
+
+Next: an upstream change to the x402 verifier, a hosted settlement once fees allow, and a small owner UI for limits and revocation.
 
 ## License
 
-The project code is not yet licensed for reuse. The bundled build kit’s license does not cover Leash. The owner must choose a project license before public release.
+The project code is not yet licensed for reuse. The bundled build kit's license does not cover Leash.

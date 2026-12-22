@@ -1,0 +1,23 @@
+{
+  "kind": "direct",
+  "provenance": "operator-observation",
+  "reviewedAt": "2026-12-22T12:28:32Z",
+  "source": "https://soroban-testnet.stellar.org",
+  "quote": {
+    "network": "stellar:testnet",
+    "payer": "CBZFAKFYDCJWKDJ2RDKUNKDMB5HJE2LQVHBRVP3TKFB5IRRFWD4VZSJS",
+    "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "payTo": "GC3HJZRN42GHFZF2G5CNFHYFDUE57FKPRYCFB3VQSEFWEQ2BSZOTQGJA",
+    "amount": "60000000"
+  },
+  "rpc": {
+    "network": "stellar:testnet",
+    "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "payer": "CBZFAKFYDCJWKDJ2RDKUNKDMB5HJE2LQVHBRVP3TKFB5IRRFWD4VZSJS",
+    "payTo": "GC3HJZRN42GHFZF2G5CNFHYFDUE57FKPRYCFB3VQSEFWEQ2BSZOTQGJA",
+    "amount": "60000000",
+    "outcome": "SUCCESS",
+    "tx": "b13be6f83ba1078ad7bfef21ac63f2a5335c6af5deabf14a759f7919c1ed00e3",
+    "ledger": 6383771
+  }
+}

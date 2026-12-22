@@ -20,7 +20,9 @@ from urllib.parse import urlsplit
 
 NETWORK = "stellar:testnet"
 USDC = "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA"
-KINDS = ("deploy", "direct", "hosted", "refusal")
+# "selfhosted" is the x402 flow through a facilitator the operator ran on localhost;
+# it must never pass as "hosted", nor the other way round.
+KINDS = ("deploy", "direct", "hosted", "selfhosted", "refusal")
 COMMON = {"kind", "provenance", "reviewedAt", "source"}
 QUOTE = {"network", "token", "payer", "payTo", "amount"}
 DEPLOY = {"network", "token", "payer", "accountWasmHash", "globalPolicy", "merchantPolicy",
@@ -151,8 +153,8 @@ def deployment(r):
 
 
 def payment(r, kind, rpc_host):
-    hosted = {"resource", "facilitator", "prepaymentStatus", "verify", "settle", "paidHttpStatus"}
-    fields(r, COMMON | {"quote", "rpc"} | (hosted if kind == "hosted" else set()))
+    x402 = {"resource", "facilitator", "prepaymentStatus", "verify", "settle", "paidHttpStatus"}
+    fields(r, COMMON | {"quote", "rpc"} | (set() if kind == "direct" else x402))
     quote(r["quote"])
     rpc = r["rpc"]
     fields(rpc, QUOTE | LEDGER)
@@ -160,8 +162,11 @@ def payment(r, kind, rpc_host):
     finalized(rpc, "SUCCESS")
     if kind == "direct":
         return
-    require(rpc_host not in (source_host(r["facilitator"]), source_host(r["resource"])),
+    facilitator = source_host(r["facilitator"])
+    require(rpc_host not in (facilitator, source_host(r["resource"])),
             "record needs an independent RPC source")
+    require((facilitator == "localhost") == (kind == "selfhosted"),
+            "facilitator does not match the hosted or self-run claim")
     integer(r["prepaymentStatus"], 402, 402)
     fields(r["verify"], {"valid"})
     fields(r["settle"], {"success", "tx"})
@@ -188,6 +193,7 @@ def refusal(r):
         integer(rpc["ledger"], 1)
         require(rpc["outcome"] == "SIMULATION_FAILED", "expected simulation refusal")
     errors = {"unknownMerchant": ("MerchantLimits", "NotAllowed"),
+              "merchantCap": ("MerchantLimits", "MerchantCap"),
               "globalBudget": ("SpendingLimit", "SpendingLimitExceeded")}
     require(isinstance(r["purpose"], str) and r["purpose"] in errors, "unknown refusal purpose")
     err = r["error"]

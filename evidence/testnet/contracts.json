@@ -1,0 +1,87 @@
+{
+  "network": "stellar:testnet",
+  "recordedAt": "2026-12-22T12:28:14Z",
+  "contracts": {
+    "smartAccount": {
+      "id": "CBZFAKFYDCJWKDJ2RDKUNKDMB5HJE2LQVHBRVP3TKFB5IRRFWD4VZSJS",
+      "wasmHash": "c514d35ea67eaea9bfc1fb3327854c0c06111bc1ddebd4fe217c504c1004b9e1",
+      "source": "OpenZeppelin v0.8.0 stock account"
+    },
+    "x402Account": {
+      "id": "CCZCB4E2EVAPI2OOP6QMJOLUIYKU5DRTYLOEZGYRPOT4LQOTNS6JDTH4",
+      "wasmHash": "c514d35ea67eaea9bfc1fb3327854c0c06111bc1ddebd4fe217c504c1004b9e1",
+      "source": "OpenZeppelin v0.8.0 stock account"
+    },
+    "merchantPolicy": {
+      "id": "CAJYSCUPWDHQHRVSL5JLNE7H5NL5LZCBSYHHSG2EHESGTHCLLIOOY7CT",
+      "wasmHash": "792fe614e7cc438d67a55da1fd68f87b5061a25930aba399fb5406127bd81b45",
+      "source": "this repository"
+    },
+    "spendingPolicy": {
+      "id": "CC3CEYQAP6NPNFIYSWL5MVZRCPJZGWX4XO7WDEJOUVGO2FZX5OONYPA5",
+      "wasmHash": "9bc17db0a804d6c82231a268c43bac1413650ea92cac0022e0d0a3b66ddc8189",
+      "source": "OpenZeppelin v0.8.0, published instance"
+    },
+    "ed25519Verifier": {
+      "id": "CAAVTMCBXEIBPR64EAASKFXERVPYFZA2JYP5A3BG6PESWEFUJX5IHKN4",
+      "wasmHash": "60e8798db610bdaf3370d39ebda56ee1dc2c15ce1c3a9e28b528bfa24a06b477",
+      "source": "OpenZeppelin, published instance"
+    },
+    "usdc": {
+      "id": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+      "source": "Circle Testnet USDC Stellar Asset Contract"
+    }
+  },
+  "payees": {
+    "merchantA": "GC3HJZRN42GHFZF2G5CNFHYFDUE57FKPRYCFB3VQSEFWEQ2BSZOTQGJA",
+    "merchantB": "GBKMKY774MRHGVVQJUYUGFJX55GR6E4KYAQGMADYQY53TZS3ZUXGIVMZ",
+    "unlisted": "GBKIGW5MG5NHB5M7XJUAUW7NA4UWTQVK4P6XURKPWKCCX5HBNYQF5ISF"
+  },
+  "setup": [
+    {
+      "step": "acquire test USDC",
+      "tx": "23324cab6629cd6a965ffab244edd0d8be2531c07c87d002c83760561ff55e00",
+      "ledger": 6383756
+    },
+    {
+      "step": "upload merchant policy",
+      "tx": "c32f09181a8bf6e5d46dd062635f67af872fb2a3d22b6edc057fa4734dfeba63",
+      "ledger": 6383758
+    },
+    {
+      "step": "deploy merchant policy",
+      "tx": "5a8e725777e5675d15cb4f5260b504af653d7771d4cb0833b0a0b4a587d2ffec",
+      "ledger": 6383759
+    },
+    {
+      "step": "deploy budget account",
+      "tx": "895b0d518c94bbd03d4df26245b9f09afb0f3741608dc64c880de55d8bece701",
+      "ledger": 6383760
+    },
+    {
+      "step": "add budget account agent rule",
+      "tx": "638b51f36d5d262c1f5b3d38fd67426faea31538916f490196978d3f27e86e07",
+      "ledger": 6383762
+    },
+    {
+      "step": "fund budget account with 15 USDC",
+      "tx": "9e3f483f37788160265d19db20911c859a72899ce903f9cd5df79a85b7e40368",
+      "ledger": 6383763
+    },
+    {
+      "step": "deploy x402 account",
+      "tx": "788b870615dfa300090434ea5213f0fa0282254166a30c6a4462412b149b39dd",
+      "ledger": 6383764
+    },
+    {
+      "step": "add x402 account agent rule",
+      "tx": "2626711c028c540f14d8aa51b9cee5686ce0dbca21572f2e6a918ea1f41fb053",
+      "ledger": 6383766
+    },
+    {
+      "step": "fund x402 account with 3 USDC",
+      "tx": "07e473405c1bd6e100117c84c5a3d592e41a0441d73952202422c6f2b349ae5f",
+      "ledger": 6383767
+    }
+  ]
+}

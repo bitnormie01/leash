@@ -1,0 +1,49 @@
+{
+  "kind": "refusal",
+  "provenance": "operator-observation",
+  "reviewedAt": "2026-12-22T12:29:03Z",
+  "source": "https://soroban-testnet.stellar.org",
+  "purpose": "globalBudget",
+  "mode": "ledger",
+  "quote": {
+    "network": "stellar:testnet",
+    "payer": "CBZFAKFYDCJWKDJ2RDKUNKDMB5HJE2LQVHBRVP3TKFB5IRRFWD4VZSJS",
+    "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "payTo": "GBKMKY774MRHGVVQJUYUGFJX55GR6E4KYAQGMADYQY53TZS3ZUXGIVMZ",
+    "amount": "50000000"
+  },
+  "error": {
+    "policy": "CC3CEYQAP6NPNFIYSWL5MVZRCPJZGWX4XO7WDEJOUVGO2FZX5OONYPA5",
+    "policyType": "SpendingLimit",
+    "code": "SpendingLimitExceeded"
+  },
+  "before": {
+    "payerBalance": "90000000",
+    "payeeBalance": "0",
+    "globalSpent": "60000000",
+    "merchantSpent": "0"
+  },
+  "after": {
+    "payerBalance": "90000000",
+    "payeeBalance": "0",
+    "globalSpent": "60000000",
+    "merchantSpent": "0"
+  },
+  "tx": "1cc1d30445d9dce23c51ccc0966c06637f394067d3ed4743fbd9db464a998c7e",
+  "ledger": 6383777,
+  "rpc": {
+    "network": "stellar:testnet",
+    "token": "CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA",
+    "payer": "CBZFAKFYDCJWKDJ2RDKUNKDMB5HJE2LQVHBRVP3TKFB5IRRFWD4VZSJS",
+    "payTo": "GBKMKY774MRHGVVQJUYUGFJX55GR6E4KYAQGMADYQY53TZS3ZUXGIVMZ",
+    "amount": "50000000",
+    "error": {
+      "policy": "CC3CEYQAP6NPNFIYSWL5MVZRCPJZGWX4XO7WDEJOUVGO2FZX5OONYPA5",
+      "policyType": "SpendingLimit",
+      "code": "SpendingLimitExceeded"
+    },
+    "outcome": "FAILED",
+    "tx": "1cc1d30445d9dce23c51ccc0966c06637f394067d3ed4743fbd9db464a998c7e",
+    "ledger": 6383777
+  }
+}

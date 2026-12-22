@@ -53,7 +53,7 @@ No wallet, credentials, environment variables, faucet or Stellar CLI are needed.
 
 ## Built at Stellar Hacks: Full Orbit
 
-Built during the event: the [merchant policy](contracts/merchant-policy/src/policy.rs), [composed account tests](contracts/merchant-policy/tests/composed.rs), [Stellar x402 bridge](payments/stellar-bridge.mjs), [Testnet scripts](scripts/testnet/) and [receipt validator](tools/proof.py). The smart account, spending-limit policy and Ed25519 verifier are OpenZeppelin's; the x402 protocol code is from x402. `build-system-main/` and the planning documents under `docs/` are the process kit used to build this, not part of the product.
+Built during the event: the [merchant policy](contracts/merchant-policy/src/policy.rs), [composed account tests](contracts/merchant-policy/tests/composed.rs), [Stellar x402 bridge](payments/stellar-bridge.mjs), [Testnet scripts](scripts/testnet/) and [receipt validator](tools/proof.py). The smart account, spending-limit policy and Ed25519 verifier are OpenZeppelin's; the x402 protocol code is from x402. Planning notes and build tooling used during the event were removed from the tree before publication; they remain in the git history.
 
 ## Contract addresses
 
@@ -130,4 +130,4 @@ Next: an upstream change to the x402 verifier, a hosted settlement once fees all
 
 ## License
 
-The project code is not yet licensed for reuse. The bundled build kit's license does not cover Leash.
+The project code is not yet licensed for reuse.

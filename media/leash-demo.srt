@@ -1,0 +1,43 @@
+1
+00:00:00,400 --> 00:00:11,433
+Leash gives your AI agent an allowance on Stellar. You set a budget, the payees and an expiry. Your smart account refuses anything past that, and you can take it back.
+
+2
+00:00:15,400 --> 00:00:29,320
+A limit inside the agent's own code can simply be switched off. Putting it in a smart account runs into the x402 facilitator, which rejects payments that emit extra events. The Leash policy emits none.
+
+3
+00:00:32,100 --> 00:00:43,332
+This is a fresh clone running the demo on Testnet. It creates a smart account, then a leash: five test dollars for seven days, two approved shops, and one shop that is not listed.
+
+4
+00:00:48,400 --> 00:01:00,783
+The agent has one tool to spend with. It buys a report and a dataset over x402. The public hosted facilitator settles both, for about a thousandth of a lumen in fees each.
+
+5
+00:01:04,200 --> 00:01:15,752
+Then it asks for things outside the leash. An unlisted shop, a shop already at its cap, and a purchase larger than the remaining budget. Each is refused when simulated on chain.
+
+6
+00:01:19,600 --> 00:01:28,433
+A hijacked agent can skip every check in software and submit anyway. These three went to the ledger, and failed there with the policy's own error.
+
+7
+00:01:32,500 --> 00:01:39,982
+The last dollar of budget still works. Then the owner revokes the leash, and the same agent key can no longer pay at all.
+
+8
+00:01:44,500 --> 00:01:59,273
+Owners do this in a browser console. A passkey owns the account. Here the agent has one dollar left, one shop is at its cap, and both payments link to the explorer. This recording's test used an injected software passkey.
+
+9
+00:02:03,300 --> 00:02:09,847
+One click and a passkey prompt revokes it. The money stays in the account, and the agent's key is useless.
+
+10
+00:02:13,600 --> 00:02:22,528
+Anyone can check the recorded run against the ledger, without a key: each payment, each refusal, the policy that raised it, and the revocation.
+
+11
+00:02:25,600 --> 00:02:36,316
+It is a Testnet prototype, unaudited, with no users yet. A leash bounds the loss; it does not judge what is bought. The code and receipts are in the repository.

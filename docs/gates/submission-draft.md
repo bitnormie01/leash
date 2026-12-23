@@ -1,5 +1,5 @@
 # Leash — public-safe submission draft (2026-12-23)
-Historical draft recovered from c29ef17c3948935fb03a7f15e72dbe0c4d185fa2; this derivative reflects the actual public release at 4faba11d30bad3c82fa1fdb092fc9f2327730698, without personal/account details. Not submitted or approved.
+Historical draft recovered from dated original artifact (private provenance retained); this derivative reflects the actual public release at 4faba11d30bad3c82fa1fdb092fc9f2327730698, without personal/account details. Not submitted or approved.
 ## Project name
 Leash
 ## One-liner

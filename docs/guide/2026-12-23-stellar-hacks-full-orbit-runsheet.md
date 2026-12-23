@@ -1,5 +1,5 @@
 # Restoration runsheet — Leash
-2026-12-23. Repo https://github.com/bitnormie01/leash; event [Stellar Hacks: Full Orbit](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail). Reviewed current public source 4faba11d30bad3c82fa1fdb092fc9f2327730698; archived provenance c29ef17c3948935fb03a7f15e72dbe0c4d185fa2; architecture: archived pre-pruning original project tree. Exact restoration kit SHA-256 078fe5210408eec74dc3e538accedeb1aca71a431106fc46a57fb4318461ddb8.
+2026-12-23. Repo https://github.com/bitnormie01/leash; event [Stellar Hacks: Full Orbit](https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail). Reviewed current public source 4faba11d30bad3c82fa1fdb092fc9f2327730698; archived provenance dated original artifact (private provenance retained); architecture: archived pre-pruning original project tree. Exact restoration kit SHA-256 078fe5210408eec74dc3e538accedeb1aca71a431106fc46a57fb4318461ddb8.
 **Retrospective restoration, NOT historical approval or fresh pipeline completion.**
 
 ## Step status
@@ -9,7 +9,7 @@
 | 0 Idea Forge | **BLOCKED — historical comparative loss** | [Original recovered brief](../idea-forge/history/2026-12-17-leash-brief.md) states lose (Working product tie, Innovation loss, Market fit tie, Code quality tie); no approved baton under current kit |
 | 1 Architect | historical artifact recovery, not new approval | [Historical manifest](../superpowers/history/manifest.json), original specs/plans preserved under history; [current verification-only manifest](../superpowers/manifest.json) is pending and explicitly blocked from dispatch |
 | 2 Build | supported current verification passed | npm ci --ignore-scripts with workspace-local cache; npm test: 8 tests PASS; npm run build PASS and static output unchanged. Node 24.24.0/npm 11.21.3. No local Rust/Stellar CLI. Exact current-base CI success: https://github.com/bitnormie01/leash/actions/runs/51187951936 |
-| 2.5 Demo | public media present; earlier script not current approval | [video](../../media/leash-demo.mp4) · [captions](../../media/leash-demo.srt), 159.8 s, 1280×720 at 10 fps, H.264/AAC; no new recording |
+| 2.5 Demo | public media present; public-only retrospective script, not approval | [video](../../media/leash-demo.mp4) · [captions](../../media/leash-demo.srt), 159.8 s, 1280×720 at 10 fps, H.264/AAC; no new recording |
 | 3 Gates | evidence-only; submission blocked | [Ledger](../gates/2026-12-21-gate-ledger.md), [draft](../gates/submission-draft.md) |
 | Tollgate | live session limitations | [report](../tollgate/2026-12-17-tollgate.md) |
 
@@ -25,22 +25,22 @@ OpenZeppelin stock spending limit and Smart Account Kit, prior allowance example
 Evidence-based updated working-product/code-quality check is grounded in current tests and chain evidence above. It does not establish no clear losses on all axes; no independent blind comparative pass or complete framing/pressure-test is available. Historical Step 0 remains **NOT PASS**. Do not promote this review as a new Idea Forge approval.
 
 ## Restored source provenance
-SHA-256 covers original bytes before any public-safe derivative; exact originals unchanged. Raw private process ledger/campaign, candidate shortlist, private account identity and raw event captures are excluded.
+Historical source digests are retained privately; exact historical architecture files unchanged. Public transcript provenance below covers the original public caption bytes and derivative. Raw private process ledger/campaign, candidate shortlist, private account identity and raw event captures are excluded.
 | Artifact | Source SHA-256 | Treatment |
 |---|---|---|
-| docs/superpowers/history/specs/2026-12-21-leash-contracts-design.md | 61f288688841423fdf2835489e97076ed1e135b2e5486ffc5052e6ac8fbdc4ab | exact historical |
-| docs/superpowers/history/specs/2026-12-21-leash-delivery-design.md | 9bbfcff2a4164536c0e7c6bb32751ed679b04eefb50349d660088e549caa1a6e | exact historical |
-| docs/superpowers/history/specs/2026-12-21-leash-design.md | 7a121e4e1a5de1378713d0676adac278b33cf5204acf199834845fdb0d6266e0 | exact historical |
-| docs/superpowers/history/specs/2026-12-21-leash-evidence-design.md | ff188a3bc6de248d3e5c44d269d5461d8a16ae3bf46f999b22f999e087b15e7b | exact historical |
-| docs/superpowers/history/specs/2026-12-21-leash-payments-design.md | 4be7bb632ca679d37618ecb8ce7121113819bcd4952ca8cbd8216b3af5bb4f0d | exact historical |
-| docs/superpowers/history/plans/2026-12-21-leash-contracts.md | 34c2a969f8700e3166463d5e6a1ae4d6a5dcd4349ef57e15d5ebdc355e761ab0 | exact historical |
-| docs/superpowers/history/plans/2026-12-21-leash-delivery.md | fa13cd57c5c8d873fe52a7ac6ac106c4f486c7029fd5c245e512b230cad4d97f | exact historical |
-| docs/superpowers/history/plans/2026-12-21-leash-evidence.md | 6a26998275d61e5ae8f8ec7efe3e171514b980836f3700edbdc7dadb2814755a | exact historical |
-| docs/superpowers/history/plans/2026-12-21-leash-payments.md | fd16c368610cc35897adc1acfeadb5ec6a34202a739677593c04ed38c9276262 | exact historical |
-| docs/superpowers/history/manifest.json | d6a40e0a8ba22d3908aa2e0d55803c09d49319d8ec5096044ccbe92159538c67 | exact historical |
-| docs/superpowers/history/validate.py | bd1e796e97bfed6c849394b26de118f936b165a0566f7b84df47440a8ff9727a | exact historical |
-| docs/idea-forge/history/2026-12-17-leash-brief.md | 284b2932fa629cc04f6cb0d09522039c15148544947bd1c10b4336ba7dfeb3ef | public-safe derivative; warning and scope redaction |
-| docs/demo/2026-12-21-demo-script.md | cb822bfa6296718803c413c685c11ffff9ca7fed1c6ef79688c407b1dd7aaa9c | public-safe historical script; not current recording |
+| docs/superpowers/history/specs/2026-12-21-leash-contracts-design.md | archived source digest held privately | exact historical |
+| docs/superpowers/history/specs/2026-12-21-leash-delivery-design.md | archived source digest held privately | exact historical |
+| docs/superpowers/history/specs/2026-12-21-leash-design.md | archived source digest held privately | exact historical |
+| docs/superpowers/history/specs/2026-12-21-leash-evidence-design.md | archived source digest held privately | exact historical |
+| docs/superpowers/history/specs/2026-12-21-leash-payments-design.md | archived source digest held privately | exact historical |
+| docs/superpowers/history/plans/2026-12-21-leash-contracts.md | archived source digest held privately | exact historical |
+| docs/superpowers/history/plans/2026-12-21-leash-delivery.md | archived source digest held privately | exact historical |
+| docs/superpowers/history/plans/2026-12-21-leash-evidence.md | archived source digest held privately | exact historical |
+| docs/superpowers/history/plans/2026-12-21-leash-payments.md | archived source digest held privately | exact historical |
+| docs/superpowers/history/manifest.json | archived source digest held privately | exact historical |
+| docs/superpowers/history/validate.py | archived source digest held privately | exact historical |
+| docs/idea-forge/history/2026-12-17-leash-brief.md | archived source digest held privately | public-safe derivative; warning and scope redaction |
+| docs/demo/2026-12-21-demo-script.md | public SRT SHA-256 771f5a1789e7ebe8467a87a17bcf712db22e8457e745800d988df11e94feb7e4 | public-release retrospective transcript; derivative SHA-256 5d45b1c1d645f95b5b00f68b8760041da5eba48d8809e53304f842c0319eedcf; earlier script not used |
 The submission draft, gate ledger and tollgate were rebuilt as current public-safe derivatives; resource summaries from the original dated public facts. No product code touched.
 
 ## Remaining gates

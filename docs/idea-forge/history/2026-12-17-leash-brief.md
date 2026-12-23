@@ -1,6 +1,6 @@
 # Brief — Leash (idea-forge Step 4)
 
-> **BLOCKED — historical rejection evidence, not an approved Idea Forge baton.** Restored 2026-12-23 from original 2026-12-17 artifact (source c29ef17c3948935fb03a7f15e72dbe0c4d185fa2). Head-to-head result: **lose (Working product tie, Innovation loss, Market fit tie, Code quality tie)**. The kit requires a decisive win and no clear loss. Historical build continuation cannot retroactively pass this gate. Internal builder instruction and shortlist path omitted in this public-safe derivative. See [restoration runsheet](../../guide/2026-12-23-stellar-hacks-full-orbit-runsheet.md).
+> **BLOCKED — historical rejection evidence, not an approved Idea Forge baton.** Restored 2026-12-23 from original 2026-12-17 artifact (source dated original artifact (private provenance retained)). Head-to-head result: **lose (Working product tie, Innovation loss, Market fit tie, Code quality tie)**. The kit requires a decisive win and no clear loss. Historical build continuation cannot retroactively pass this gate. Internal builder instruction and shortlist path omitted in this public-safe derivative. See [restoration runsheet](../../guide/2026-12-23-stellar-hacks-full-orbit-runsheet.md).
 
 
 Event: Stellar Hacks: Full Orbit (DoraHacks) — https://dorahacks.io/hackathon/stellar-hacks-full-orbit/detail

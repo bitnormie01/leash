@@ -4,4 +4,4 @@ Exact recovered files preserve their historical bytes and original relative path
 
 Historical links and embedded plan examples may intentionally resolve to their original locations, omitted private design-work/contract/review files, the old resource kit, or placeholder URLs. They are retained as source evidence, not silently rewritten or executed; the current as-built spec and verification-only plan are outside history. No private review/consent log is restored. For current artifact links use the restoration runsheet.
 
-The old production script references the historical independent review and local recorder; those internal review/recording artifacts are intentionally not published. The current released video differs from the historical offline-cut plan.
+Earlier private production artifacts are excluded from the current public tree. The current released video differs from the historical offline-cut plan. The dated demo derivative is based only on the public video and its matching captions.

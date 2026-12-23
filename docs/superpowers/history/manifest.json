@@ -1,0 +1,438 @@
+{
+  "project": "leash",
+  "spec": "docs/superpowers/specs/2026-12-21-leash-design.md",
+  "subsystems": [
+    "contracts",
+    "payments",
+    "evidence",
+    "delivery"
+  ],
+  "tasks": [
+    {
+      "id": "contracts:1",
+      "subsystem": "contracts",
+      "title": "Create the pinned WASM crate and rolling-window arithmetic",
+      "plan": "docs/superpowers/plans/2026-12-21-leash-contracts.md",
+      "depends_on": [],
+      "effort": "medium",
+      "model_tier": "standard",
+      "files": {
+        "create": [
+          "Cargo.toml",
+          "Cargo.lock",
+          "contracts/merchant-policy/Cargo.toml",
+          "contracts/merchant-policy/src/lib.rs"
+        ],
+        "modify": [
+          ".gitignore"
+        ],
+        "test": [
+          "contracts/merchant-policy/tests/window.rs"
+        ]
+      },
+      "provides": [
+        "pub fn live_at(debit: u32, now: u32) -> bool",
+        "pub fn fits(limit: i128, spent: i128, amount: i128) -> bool"
+      ],
+      "requires": [],
+      "gate": {
+        "run": "export CARGO_NET_OFFLINE=true && test \"$(stellar version --only-version)\" = 30.0.1 && before=$(sha256sum Cargo.lock) && cargo test --locked -p merchant-policy --test window && mkdir -p target/leash-wasm && d=$(mktemp -d target/leash-wasm/scaffold.XXXXXX) && w=\"$d/merchant_policy.wasm\" && stellar contract build --locked --package merchant-policy --profile release --out-dir \"$d\" && test -s \"$w\" && test \"$before\" = \"$(sha256sum Cargo.lock)\" && stellar contract info meta --wasm \"$w\" > \"$d/meta.txt\" && grep -Fq \"cliver: 30.0.1#\" \"$d/meta.txt\" && grep -Fq \"rssdkver: 28.0.0#\" \"$d/meta.txt\" && grep -Eq \"rssdk_spec_shaking: 2$\" \"$d/meta.txt\" && stellar contract info env-meta --wasm \"$w\" > \"$d/env.txt\" && grep -Eq \"Protocol: v[1-9][0-9]*$\" \"$d/env.txt\" && sha256sum \"$w\" && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: pin Soroban workspace and verify rolling-window limits",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "contracts:2",
+      "subsystem": "contracts",
+      "title": "Implement the account-scoped merchant policy lifecycle",
+      "plan": "docs/superpowers/plans/2026-12-21-leash-contracts.md",
+      "depends_on": [
+        "contracts:1"
+      ],
+      "effort": "xhigh",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "contracts/merchant-policy/src/policy.rs"
+        ],
+        "modify": [
+          "contracts/merchant-policy/src/lib.rs"
+        ],
+        "test": [
+          "contracts/merchant-policy/tests/policy.rs"
+        ]
+      },
+      "provides": [
+        "MerchantLimits: stellar_accounts::policies::Policy",
+        "snapshot(account: Address, rule_id: u32, merchant: Address) -> (i128, i128)"
+      ],
+      "requires": [
+        "pub fn live_at(debit: u32, now: u32) -> bool",
+        "pub fn fits(limit: i128, spent: i128, amount: i128) -> bool"
+      ],
+      "gate": {
+        "run": "export CARGO_NET_OFFLINE=true && test \"$(stellar version --only-version)\" = 30.0.1 && before=$(sha256sum Cargo.lock) && cargo test --locked -p merchant-policy --test policy && mkdir -p target/leash-wasm && d=$(mktemp -d target/leash-wasm/policy.XXXXXX) && w=\"$d/merchant_policy.wasm\" && stellar contract build --locked --package merchant-policy --profile release --out-dir \"$d\" && test -s \"$w\" && test \"$before\" = \"$(sha256sum Cargo.lock)\" && stellar contract info meta --wasm \"$w\" > \"$d/meta.txt\" && grep -Fq \"cliver: 30.0.1#\" \"$d/meta.txt\" && grep -Fq \"rssdkver: 28.0.0#\" \"$d/meta.txt\" && grep -Eq \"rssdk_spec_shaking: 2$\" \"$d/meta.txt\" && stellar contract info env-meta --wasm \"$w\" > \"$d/env.txt\" && grep -Eq \"Protocol: v[1-9][0-9]*$\" \"$d/env.txt\" && stellar contract info interface --wasm \"$w\" --output json > \"$d/spec.json\" && node -e 'const fs=require(\"node:fs\"), a=require(\"node:assert/strict\"), [w,s]=process.argv.slice(1), m=new WebAssembly.Module(fs.readFileSync(w)), names=[\"enforce\",\"install\",\"snapshot\",\"uninstall\"]; a.deepEqual(WebAssembly.Module.exports(m).filter(e=>e.kind===\"function\").map(e=>e.name).sort(),names); a.deepEqual(JSON.parse(fs.readFileSync(s,\"utf8\")).filter(e=>e.function_v0).map(e=>e.function_v0.name).sort(),names)' \"$w\" \"$d/spec.json\" && sha256sum \"$w\" && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: enforce approved merchants and cumulative merchant quotas",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "contracts:3",
+      "subsystem": "contracts",
+      "title": "Exercise native smart-account authorization and both policies",
+      "plan": "docs/superpowers/plans/2026-12-21-leash-contracts.md",
+      "depends_on": [
+        "contracts:2"
+      ],
+      "effort": "xhigh",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "contracts/merchant-policy/tests/support/mod.rs"
+        ],
+        "modify": [],
+        "test": [
+          "contracts/merchant-policy/tests/composed.rs"
+        ]
+      },
+      "provides": [
+        "local_demo_cases() -> four named Soroban host outcomes"
+      ],
+      "requires": [
+        "MerchantLimits: stellar_accounts::policies::Policy",
+        "snapshot(account: Address, rule_id: u32, merchant: Address) -> (i128, i128)"
+      ],
+      "gate": {
+        "run": "cargo test --locked -p merchant-policy --test composed -- --nocapture && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "test: prove stock and merchant policies on the agent rule",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "payments:4",
+      "subsystem": "payments",
+      "title": "Bind x402 offers to a pinned Testnet merchant and C-account signer",
+      "plan": "docs/superpowers/plans/2026-12-21-leash-payments.md",
+      "depends_on": [],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "package.json",
+          "package-lock.json",
+          "payments/quote.mjs",
+          "payments/signer.mjs"
+        ],
+        "modify": [],
+        "test": [
+          "payments/quote.test.mjs",
+          "payments/signer.test.mjs"
+        ]
+      },
+      "provides": [
+        "checkQuote(requirements, expected) -> void",
+        "makeSigner(address, bridge) -> ClientStellarSigner"
+      ],
+      "requires": [],
+      "gate": {
+        "run": "npm ci --ignore-scripts && node --test payments/quote.test.mjs payments/signer.test.mjs && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: validate testnet quotes and adapt a contract account signer",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "payments:5",
+      "subsystem": "payments",
+      "title": "Run the paid resource handshake against an injected transport",
+      "plan": "docs/superpowers/plans/2026-12-21-leash-payments.md",
+      "depends_on": [
+        "payments:4"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "payments/exact.mjs",
+          "payments/resource.mjs"
+        ],
+        "modify": [],
+        "test": [
+          "payments/exact.test.mjs"
+        ]
+      },
+      "provides": [
+        "payResource(url, expected, deps) -> Promise<Response>"
+      ],
+      "requires": [
+        "checkQuote(requirements, expected) -> void",
+        "makeSigner(address, bridge) -> ClientStellarSigner"
+      ],
+      "gate": {
+        "run": "node --test payments/exact.test.mjs && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: exercise the x402 challenge and paid retry without live signing",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "evidence:6",
+      "subsystem": "evidence",
+      "title": "Validate public receipt evidence without signing or network access",
+      "plan": "docs/superpowers/plans/2026-12-21-leash-evidence.md",
+      "depends_on": [],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "tools/proof.py"
+        ],
+        "modify": [],
+        "test": [
+          "tests/test_proof.py"
+        ]
+      },
+      "provides": [
+        "validate_record(record: dict, kind: str) -> None"
+      ],
+      "requires": [],
+      "gate": {
+        "run": "python3 -m unittest discover -s tests -p test_proof.py && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: reject incomplete or mislabeled payment evidence",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "payments:7",
+      "subsystem": "payments",
+      "title": "Wire the released headless signer and challenge/resource transports",
+      "plan": "docs/superpowers/plans/2026-12-21-leash-payments.md",
+      "depends_on": [
+        "payments:4",
+        "payments:5"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "payments/stellar-bridge.mjs",
+          "payments/operator.mjs"
+        ],
+        "modify": [],
+        "test": [
+          "payments/stellar-bridge.test.mjs"
+        ]
+      },
+      "provides": [
+        "wireAccountBridge(config, localSigner, signFn) -> object"
+      ],
+      "requires": [
+        "makeSigner(address, bridge) -> ClientStellarSigner",
+        "payResource(url, expected, deps) -> Promise<Response>"
+      ],
+      "gate": {
+        "run": "node --test payments/stellar-bridge.test.mjs payments/exact.test.mjs && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: bind the released account kit to an x402 authorization entry",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "evidence:8",
+      "subsystem": "evidence",
+      "title": "Gate disposable account deployment and verify the live rule",
+      "plan": "docs/superpowers/plans/2026-12-21-leash-evidence.md",
+      "depends_on": [
+        "contracts:3",
+        "evidence:6"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "evidence/testnet/deployment.json"
+        ],
+        "modify": [],
+        "test": []
+      },
+      "provides": [
+        "evidence/testnet/deployment.json (public testnet deployment and rule receipt)"
+      ],
+      "requires": [
+        "local_demo_cases() -> four named Soroban host outcomes",
+        "validate_record(record: dict, kind: str) -> None"
+      ],
+      "gate": {
+        "run": "python3 tools/proof.py --kind deploy evidence/testnet/deployment.json && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "docs: record independently checked testnet deployment and rule",
+      "human_gate": true,
+      "allow_empty": false,
+      "status": "pending",
+      "gate_profile": "deploy"
+    },
+    {
+      "id": "evidence:9",
+      "subsystem": "evidence",
+      "title": "Record direct transfer and two independent policy refusal outcomes",
+      "plan": "docs/superpowers/plans/2026-12-21-leash-evidence.md",
+      "depends_on": [
+        "evidence:6",
+        "evidence:8"
+      ],
+      "effort": "high",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "evidence/testnet/direct.json",
+          "evidence/testnet/unknown-merchant.json",
+          "evidence/testnet/global-limit.json"
+        ],
+        "modify": [],
+        "test": []
+      },
+      "provides": [
+        "evidence/testnet/direct.json (verified direct transfer, not x402)"
+      ],
+      "requires": [
+        "validate_record(record: dict, kind: str) -> None",
+        "evidence/testnet/deployment.json (public testnet deployment and rule receipt)"
+      ],
+      "gate": {
+        "run": "python3 tools/proof.py --kind direct evidence/testnet/direct.json && python3 tools/proof.py --kind refusal evidence/testnet/unknown-merchant.json && python3 tools/proof.py --kind refusal evidence/testnet/global-limit.json && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "docs: distinguish direct payment and policy refusal evidence",
+      "human_gate": true,
+      "allow_empty": false,
+      "status": "pending",
+      "gate_profile": "wallet"
+    },
+    {
+      "id": "evidence:10",
+      "subsystem": "evidence",
+      "title": "Prove the hosted x402 result independently",
+      "plan": "docs/superpowers/plans/2026-12-21-leash-evidence.md",
+      "depends_on": [
+        "evidence:6",
+        "payments:7",
+        "evidence:8"
+      ],
+      "effort": "xhigh",
+      "model_tier": "top",
+      "files": {
+        "create": [
+          "evidence/testnet/x402.json"
+        ],
+        "modify": [],
+        "test": []
+      },
+      "provides": [
+        "evidence/testnet/x402.json (verified C-payer hosted settlement)"
+      ],
+      "requires": [
+        "validate_record(record: dict, kind: str) -> None",
+        "wireAccountBridge(config, localSigner, signFn) -> object",
+        "evidence/testnet/deployment.json (public testnet deployment and rule receipt)"
+      ],
+      "gate": {
+        "run": "python3 tools/proof.py --kind hosted evidence/testnet/x402.json && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "docs: record a verified smart-account x402 testnet receipt",
+      "human_gate": true,
+      "allow_empty": false,
+      "status": "pending",
+      "gate_profile": "wallet"
+    },
+    {
+      "id": "delivery:11",
+      "subsystem": "delivery",
+      "title": "Create the keyless one-command judge demo",
+      "plan": "docs/superpowers/plans/2026-12-21-leash-delivery.md",
+      "depends_on": [
+        "contracts:3",
+        "payments:5",
+        "evidence:6",
+        "payments:7"
+      ],
+      "effort": "medium",
+      "model_tier": "standard",
+      "files": {
+        "create": [
+          "scripts/demo.sh"
+        ],
+        "modify": [],
+        "test": [
+          "tests/test_demo.py"
+        ]
+      },
+      "provides": [
+        "sh scripts/demo.sh (keyless local demonstration)"
+      ],
+      "requires": [
+        "local_demo_cases() -> four named Soroban host outcomes",
+        "payResource(url, expected, deps) -> Promise<Response>",
+        "validate_record(record: dict, kind: str) -> None",
+        "wireAccountBridge(config, localSigner, signFn) -> object"
+      ],
+      "gate": {
+        "run": "python3 -m unittest discover -s tests -p test_demo.py && sh scripts/demo.sh && printf 'PASS\\n'",
+        "expect": "PASS"
+      },
+      "commit": "feat: make the local judge demonstration a single keyless command",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    },
+    {
+      "id": "delivery:12",
+      "subsystem": "delivery",
+      "title": "Publish the judge-path README in the working tree",
+      "plan": "docs/superpowers/plans/2026-12-21-leash-delivery.md",
+      "depends_on": [
+        "delivery:11"
+      ],
+      "effort": "medium",
+      "model_tier": "standard",
+      "files": {
+        "create": [],
+        "modify": [
+          "README.md"
+        ],
+        "test": []
+      },
+      "provides": [],
+      "requires": [
+        "sh scripts/demo.sh (keyless local demonstration)"
+      ],
+      "gate": {
+        "run": "python3 -c 'from pathlib import Path; ls=Path(\"README.md\").read_text(encoding=\"utf-8\").splitlines(); want=[\"# Leash\",\"## Demo\",\"## What it does\",\"## Quickstart\",\"## Built at Stellar Hacks: Full Orbit\",\"## Contract addresses\",\"## How it works\",\"## Security notes\",\"## Build & test\",\"## Deploy\",\"## How to run\",\"## Roadmap\",\"## License\"]; actual=[s for i,s in enumerate(ls) if s.startswith((\"# \",\"## \")) and sum(x.startswith(chr(96)*3) for x in ls[:i])%2==0]; assert ls[0]==\"<!-- readme-schema: R2-contract-protocol v1 + event-overlay -->\" and actual==want; print(\"PASS\")'",
+        "expect": "PASS"
+      },
+      "commit": "docs: give judges a repeatable and honestly labelled Leash demo",
+      "human_gate": false,
+      "allow_empty": false,
+      "status": "pending"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Prior art — project-specific published comparisons
+Historical comparison outcome: lose (Working product tie, Innovation loss, Market fit tie, Code quality tie); NOT PASS.
+OpenZeppelin stock spending limit and Smart Account Kit, prior allowance examples REAPP/Nido, alternate projects named in README. Current release establishes concrete hosted x402 compatibility without facilitator patch: policy emits no extra event, compared with stock spending limit emitting events that the facilitator rejects (public issues #3352, #4788); three payments and three on-chain refusals verified. This is an actual edge on working integration, but current fresh independent scoring of other axes and market fit not available.
+This is a current evidence-bound comparison recheck, not a new independent gate approval. Public README contains detailed source URLs; no private candidate field or fresh comprehensive market search included.

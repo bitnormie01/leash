@@ -1,0 +1,57 @@
+{
+  "project": "leash",
+  "spec": "docs/superpowers/specs/2026-12-23-leash-as-built-design.md",
+  "subsystems": [
+    "verify"
+  ],
+  "tasks": [
+    {
+      "id": "verify:1",
+      "subsystem": "verify",
+      "title": "Run JavaScript unit suite",
+      "plan": "docs/superpowers/plans/2026-12-23-leash-verification.md",
+      "depends_on": [],
+      "effort": "low",
+      "model_tier": "fast",
+      "files": {
+        "create": [],
+        "modify": [],
+        "test": []
+      },
+      "provides": [],
+      "requires": [],
+      "gate": {
+        "run": "npm test",
+        "expect": "pass 8"
+      },
+      "commit": "docs: record leash verification 1",
+      "human_gate": false,
+      "allow_empty": true,
+      "status": "pending"
+    },
+    {
+      "id": "verify:2",
+      "subsystem": "verify",
+      "title": "Verify existing public Testnet receipts without keys",
+      "plan": "docs/superpowers/plans/2026-12-23-leash-verification.md",
+      "depends_on": [],
+      "effort": "low",
+      "model_tier": "fast",
+      "files": {
+        "create": [],
+        "modify": [],
+        "test": []
+      },
+      "provides": [],
+      "requires": [],
+      "gate": {
+        "run": "npm run verify",
+        "expect": "verified. 3 purchases, 3 refusals"
+      },
+      "commit": "docs: record leash verification 2",
+      "human_gate": false,
+      "allow_empty": true,
+      "status": "pending"
+    }
+  ]
+}

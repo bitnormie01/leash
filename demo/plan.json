@@ -1,0 +1,84 @@
+{
+  "title": "Leash",
+  "baseUrl": "https://bitnormie01.github.io/leash/",
+  "viewport": {
+    "width": 1360,
+    "height": 765
+  },
+  "layout": "framed",
+  "targetSeconds": 90,
+  "disclosures": [
+    "Public Stellar Testnet examples and prior results",
+    "synthetic voice Kokoro af_heart",
+    "no sped-up footage"
+  ],
+  "scenes": [
+    {
+      "id": "s0",
+      "title": "Leash",
+      "minSeconds": 6.3,
+      "retakes": 3,
+      "sentences": [
+        "An agent has one dollar left, so why does its next purchase fail?"
+      ]
+    },
+    {
+      "id": "s1",
+      "title": "Set the allowance",
+      "minSeconds": 18.3,
+      "retakes": 3,
+      "sentences": [
+        "With Leash, the owner keeps a passkey and gives the agent a separate key.",
+        "The owner chooses a budget, an expiry and a list of shops.",
+        "Each shop gets its own limit.",
+        "The smart account enforces those choices."
+      ]
+    },
+    {
+      "id": "s2",
+      "title": "One dollar left",
+      "minSeconds": 25,
+      "retakes": 3,
+      "sentences": [
+        "Follow this earlier Testnet run, starting with five units of test currency.",
+        "Shop A receives one for the first purchase and three for the second.",
+        "The agent tries to spend one more at the same shop.",
+        "That would fit the total budget, but shop A has reached its cap.",
+        "The account refuses."
+      ]
+    },
+    {
+      "id": "s3",
+      "title": "A different shop",
+      "minSeconds": 19.7,
+      "retakes": 3,
+      "sentences": [
+        "Now the agent asks to spend three at shop B.",
+        "This time the overall budget stops it.",
+        "A smaller payment for the last unit succeeds.",
+        "The owner can also revoke the rule, cutting off the agent without changing the owner's key."
+      ]
+    },
+    {
+      "id": "s4",
+      "title": "Check the evidence",
+      "minSeconds": 13.5,
+      "retakes": 3,
+      "sentences": [
+        "Each linked receipt lets a reviewer check what settled or failed.",
+        "The repository includes a verification command that needs no signing key.",
+        "This is an unaudited Testnet project."
+      ]
+    },
+    {
+      "id": "s5",
+      "title": "Try it yourself",
+      "minSeconds": 5.3,
+      "retakes": 3,
+      "sentences": [
+        "Scan the code for the owner console and the payment receipts."
+      ]
+    }
+  ],
+  "generatedFrom": "docs/demo/2026-12-24-demo-script.md@sha256:c0fbb6d3fd4399436bd819e183d4f111a537c0a21b5990306437833957d3309d"
+}
